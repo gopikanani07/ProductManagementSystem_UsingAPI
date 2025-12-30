@@ -1,0 +1,42 @@
+﻿@model ProductRateRequestDto
+@{
+    var isEdit = Model != null && Model.ProductId > 0;
+}
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden ProductRateId if needed -->
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="ProductId" />
+    }
+
+    <!-- Product Dropdown -->
+    <div class="mb-3">
+        <label class="form-label">Product</label>
+        <select asp-for="ProductId" class="form-select" asp-items="@(new SelectList(ViewBag.Products, "ProductId", "ProductName"))">
+            <option value="">-- Select Product --</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+
+    <!-- Rate -->
+    <div class="mb-3">
+        <label asp-for="Rate" class="form-label"></label>
+        <input asp-for="Rate" class="form-control" placeholder="Enter rate" />
+        <span asp-validation-for="Rate" class="text-danger"></span>
+    </div>
+
+    <!-- Effective Date -->
+    <div class="mb-3">
+        <label asp-for="EffectiveDate" class="form-label"></label>
+        <input asp-for="EffectiveDate" type="date" class="form-control" />
+        <span asp-validation-for="EffectiveDate" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">@((isEdit) ? "Update" : "Save")</button>
+    </div>
+</form>

@@ -1,0 +1,90 @@
+﻿@model List<InvoiceDto>
+
+
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <!-- Header Row -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">
+            <span class="text-muted fw-light">Tables /</span> Invoice
+        </h4>
+
+        <!-- Add Button -->
+        <a asp-action="Create" class="btn btn-primary">Add Invoice</a>
+    </div>
+
+    <div class="card">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+       
+
+        <div class="table-responsive text-nowrap">
+            <table id="invoiceTable" class="table table-hover">
+
+                <thead>
+                    <tr class="text-start">
+                        <th>Party</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Total</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model)
+                    {
+                        <tr class="text-start">
+                            <td>@i.PartyName</td>
+                            <td>@i.ProductName</td>
+                            <td>@i.Quantity</td>
+                            <td>@i.Rate</td>
+                            <td>@i.TotalAmount</td>
+                            <td >
+                                <a asp-action="Delete"
+                                   asp-route-id="@i.InvoiceId"
+                                   class="text-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(function () {
+            $('#invoiceTable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+
+                order: [[0, 'asc']], // Party name default sort
+
+                columnDefs: [
+                    { orderable: false, targets: [5] } // Delete column
+                ],
+
+                dom:
+                    "<'row mb-3'<'col-md-6'l><'col-md-6 text-end'f>>" +
+                    "rt" +
+                    "<'row mt-3'<'col-md-6'i><'col-md-6 text-end'p>>",
+
+                language: {
+                    search: "Search invoices:"
+                }
+            });
+        });
+    </script>
+}

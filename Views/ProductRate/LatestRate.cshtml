@@ -1,0 +1,10 @@
+﻿@model ProductRateDto
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold mb-4">Latest Rate for @Model.ProductName</h4>
+
+    <div class="card p-3">
+        <p><strong>Rate:</strong> @Model.Rate</p>
+        <p><strong>Effective Date:</strong> @Model.EffectiveDate.ToString("yyyy-MM-dd")</p>
+    </div>
+</div>

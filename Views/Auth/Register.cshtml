@@ -1,0 +1,77 @@
+﻿@model RegisterDto
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Register";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height:100vh">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-body">
+
+                <!-- Logo -->
+                <div class="app-brand justify-content-center mb-3">
+                    <a href="#" class="app-brand-link gap-2 text-decoration-none">
+                        <span class="app-brand-text demo text-body fw-bolder fs-4">
+                            Sneat
+                        </span>
+                    </a>
+                </div>
+
+                <h4 class="mb-2 text-center">Create your account 🚀</h4>
+                <p class="mb-4 text-center">Register to start using the system</p>
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input asp-for="UserName"
+                               class="form-control"
+                               placeholder="Enter username" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="Enter email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3 form-password-toggle">
+                        <label class="form-label">Password</label>
+                        <div class="input-group input-group-merge">
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="••••••••" />
+                            <span class="input-group-text cursor-pointer">
+                                <i class="bx bx-hide"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="mb-3">
+                        <button class="btn btn-primary d-grid w-100">
+                            Sign up
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Login Link -->
+                <p class="text-center">
+                    <span>Already have an account?</span>
+                    <a asp-action="Login">Sign in instead</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>

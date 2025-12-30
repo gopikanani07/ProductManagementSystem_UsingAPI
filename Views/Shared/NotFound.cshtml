@@ -1,0 +1,19 @@
+﻿
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Page Not Found";
+
+}
+
+
+<div class="container-xxl flex-grow-1 container-p-y text-center">
+    <h1 class="display-1 fw-bold text-danger">404</h1>
+    <h2 class="fw-semibold">Oops! Page Not Found</h2>
+    <p class="mb-3">
+        The page you are looking for might have been removed,<br />
+        had its name changed, or is temporarily unavailable.
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+        Go to Dashboard
+    </a>
+</div>

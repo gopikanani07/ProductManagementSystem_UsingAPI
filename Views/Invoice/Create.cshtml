@@ -1,0 +1,49 @@
+﻿@model InvoiceRequestDto
+
+
+
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">Invoices /</span> Add Invoice
+    </h4>
+
+    <div class="row justify-content-start">
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label>Party</label>
+                            <select asp-for="PartyId" class="form-select">
+                                @foreach (var p in ViewBag.Parties)
+                                {
+                                    <option value="@p.PartyId">@p.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Product</label>
+                            <select asp-for="ProductId" class="form-select" id="productSelect">
+                                @foreach (var p in ViewBag.Products)
+                                {
+                                    <option value="@p.ProductId">@p.ProductName</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Quantity</label>
+                            <input asp-for="Quantity" class="form-control" />
+                        </div>
+
+                        <button class="btn btn-primary">Save Invoice</button>
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
